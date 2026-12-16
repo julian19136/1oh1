@@ -1,0 +1,134 @@
+body {
+  max-width: 660px;
+  margin: 40px auto 90px;
+  padding: 0 24px;
+  font-family: -apple-system, "Helvetica Neue", Arial, sans-serif;
+  font-size: 18px;
+  line-height: 1.6;
+  color: #33354a;
+}
+
+nav {
+  display: flex;
+  gap: 24px;
+  font-size: 15px;
+  margin-bottom: 70px;
+}
+
+nav a {
+  font-family: -apple-system, "Helvetica Neue", Arial, sans-serif;
+  font-style: normal;
+  color: #8b8e9c;
+}
+
+nav a.here {
+  color: #33354a;
+}
+
+nav .brand {
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+  color: #2f5bea;
+  margin-right: auto;
+}
+
+h1 {
+  font-size: 42px;
+  font-weight: 400;
+  line-height: 1.35;
+  margin: 0 0 12px;
+}
+
+.byline {
+  color: #8b8e9c;
+  margin-bottom: 40px;
+}
+
+h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: 28px;
+  color: #2f5bea;
+  margin: 70px 0 10px;
+}
+
+h3 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: 22px;
+  margin: 40px 0 6px;
+}
+
+/* the serif italic words */
+i, a {
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+}
+
+.blue, a {
+  color: #2f5bea;
+}
+
+a {
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+figure {
+  margin: 36px 0;
+}
+
+img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 4px;
+}
+
+figcaption {
+  font-size: 14px;
+  color: #8b8e9c;
+  margin-top: 8px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+  margin: 24px 0;
+}
+
+th, td {
+  text-align: left;
+  vertical-align: top;
+  padding: 8px 10px 8px 0;
+  border-bottom: 1px solid #e3e4ea;
+}
+
+th {
+  font-weight: 600;
+}
+
+ul {
+  padding-left: 20px;
+}
+
+li {
+  margin-bottom: 10px;
+}
+
+footer {
+  margin-top: 80px;
+  font-size: 14px;
+  color: #8b8e9c;
+}
+
+footer a {
+  font-family: -apple-system, "Helvetica Neue", Arial, sans-serif;
+  font-style: normal;
+}

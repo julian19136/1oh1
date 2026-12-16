@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>1oh1 - The instrument</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <nav>
+    <a class="brand" href="index.html">1oh1</a>
+    <a class="here" href="index.html">The instrument</a>
+    <a href="videos.html">Videos and demos</a>
+  </nav>
+
+  <h1>
+    <i class="blue">1oh1</i>, an <i>SH-101</i> rebuilt.<br>
+    <i>Code</i> plays it, <i class="blue">circuits</i> sound it.
+  </h1>
+  <p class="byline">An analogue monosynth by Julian Fitton-Swan</p>
+
+  <figure>
+    <img src="images/stripboard.jpg" alt="The 1oh1 voice on stripboard">
+    <figcaption>The 1oh1 voice on stripboard, December 2026.</figcaption>
+  </figure>
+
+
+  <h2>Motivation</h2>
+
+  <p>I once owned a Roland SH-101 and loved its patchable arpeggiator and analogue signal path. Eurorack gives me the same feel: a programmable interface for experimental moods where, as in Max/MSP or Pure Data, expression and critical listening shape the result.</p>
+
+  <p>Much electronic music is made ‘in the box’. In 1oh1, sound comes from circuitry that stays exposed. Hear it on the <a href="videos.html">Videos and demos</a> page.</p>
+
+
+  <h2>What is 1oh1?</h2>
+
+  <p>1oh1 rebuilds the SH-101’s voice as open, hand-built modules: an AS3340 oscillator, a CEM3379 filter, an AS3310 envelope and an AS3360 amplifier. 1oh1.maxpat, a phrase-echo sequencer in Max, plays it through an Arduino Mega. By 3 December 2026 all four blocks were playing together, captured in a 5.5-minute sequenced line.</p>
+
+  <!-- Paste a YouTube embed here when the video is up, e.g.
+  <iframe width="100%" height="360" src="https://www.youtube.com/embed/VIDEO_ID" title="1oh1 demo" frameborder="0" allowfullscreen></iframe>
+  -->
+
+
+  <h2>Meet 1oh1</h2>
+
+  <figure>
+    <img src="images/sh101.jpg" alt="The Roland SH-101">
+    <figcaption>The Roland SH-101 that 1oh1 rebuilds.</figcaption>
+  </figure>
+
+  <p>1oh1 keeps the SH-101’s voice and its CV and gate conventions, and hands sequencing to Max.</p>
+
+  <table>
+    <tr><th></th><th>SH-101</th><th>1oh1</th></tr>
+    <tr><td>Oscillator</td><td>One VCO, sub-oscillator, noise</td><td>AS3340: saw, triangle or pulse</td></tr>
+    <tr><td>Filter</td><td>IR3109, 10 Hz–20 kHz</td><td>CEM3379, about 210 Hz–2 kHz from the knob</td></tr>
+    <tr><td>Envelope, VCA</td><td>ADSR, VCA</td><td>AS3310 on four sliders, AS3360</td></tr>
+    <tr><td>Sequencing</td><td>100 steps, arpeggiator</td><td>1oh1.maxpat in Max</td></tr>
+    <tr><td>Control</td><td>Keyboard, CV and gate</td><td>Arduino Mega: pitch, gate, cutoff</td></tr>
+    <tr><td>Power</td><td>Batteries or 9–12 V adaptor</td><td>USB 5 V to +12 V and −5 V</td></tr>
+  </table>
+
+
+  <h2>How it works</h2>
+
+  <p>Max sends notes to the Mega as MIDI bytes over USB. The Mega makes a gate and two control voltages; the oscillator feeds the filter, then the amplifier, which the envelope opens on every gate.</p>
+
+  <figure>
+    <a href="images/signal-flow.png"><img src="images/signal-flow.png" alt="Signal flow diagram"></a>
+    <figcaption>Signal flow, from Max to the audio out.</figcaption>
+  </figure>
+
+  <p>There’s no DAC. 11-bit PWM at about 7.8 kHz, smoothed by two RC stages, gives 0–4 V for notes 36–84 at 1 V per octave, and a multi-turn SCALE trimmer sets the octave exactly. A second PWM output, set by MIDI controller 74, opens the filter.</p>
+
+
+  <h2>Hardware</h2>
+
+  <p>The AS3340 oscillator has COARSE, FINE and PW pots, a jumper for saw, triangle or pulse, and a C0G timing capacitor against drift.</p>
+
+  <figure>
+    <img src="images/vco-breadboard.jpg" alt="Oscillator on breadboard" loading="lazy">
+    <figcaption>The oscillator on breadboard.</figcaption>
+  </figure>
+
+  <figure>
+    <img src="images/vco-pots.jpg" alt="Oscillator wired to its pots" loading="lazy">
+    <figcaption>Wired to its pots, with the Arduino Mega behind.</figcaption>
+  </figure>
+
+  <p>The CEM3379 filter, salvaged from a Doepfer module, replaced the SH-101’s IR3109 on cost. CUTOFF runs from a 3.3 V reference.</p>
+
+  <figure>
+    <img src="images/filter.jpg" alt="CEM3379 filter on breadboard" loading="lazy">
+    <figcaption>The CEM3379 filter on breadboard.</figcaption>
+  </figure>
+
+  <p>The AS3310 envelope, on four 30 mm sliders, drives an AS3360 VCA, adapted from <a href="https://github.com/hermflink/3310ADSR">hermflink’s 3310ADSR</a> and <a href="https://github.com/EchelonForce/vca_as3360">EchelonForce’s vca_as3360</a>.</p>
+
+  <figure>
+    <img src="images/env-vca.jpg" alt="Envelope and VCA board" loading="lazy">
+    <figcaption>The envelope and VCA board.</figcaption>
+  </figure>
+
+  <p>An MT3608 boost (+12 V) and an inverted B0505S-1W (−5 V) run everything from the Mega’s USB 5 V.</p>
+
+
+  <h2>The phrase echo</h2>
+
+  <p>1oh1.maxpat replaces the SH-101’s sequencer and arpeggiator. Each key launches up to eight scale steps that repeat on the clock and fade, a dub echo written in notes. Notes snap to one of 16 scales; later repeats can shift scale, drift, transpose and take Euclidean accents, so phrases fade rather than resolve.</p>
+
+
+  <h2>The making</h2>
+
+  <p>Every block started on breadboard and was checked with a multimeter before its chip went in. Four problems stood out.</p>
+
+  <h3>The silent mixer</h3>
+  <p>The saw, triangle and pulse mixer never worked on breadboard, so a jumper picks one wave.</p>
+
+  <h3>The not-quite-zero note</h3>
+  <p>PWM at zero still leaves a narrow spike, so the lowest note sat above 0 V. Disconnecting the timer and holding the pin low fixed it.</p>
+
+  <figure>
+    <a href="images/firmware.png"><img src="images/firmware.png" alt="Arduino PWM code" loading="lazy"></a>
+    <figcaption>The PWM routines, with the 0 V special case.</figcaption>
+  </figure>
+
+  <h3>The sagging rail</h3>
+  <p>The AS3310 needs at least −4.5 V. An ICL7660 would sag below that, so an isolated converter supplies −5 V.</p>
+
+  <h3>The narrow filter</h3>
+  <p>The knob sweeps only about 210 Hz–2 kHz: warmth, but not brightness. The Arduino’s cutoff voltage adds about four octaves.</p>
+
+
+  <h2>Reflections</h2>
+
+  <p><i>The conventions do expressive work.</i> CV and gate carry pitch and timing but not dynamics, so every echo repeat lands equally loud.</p>
+
+  <p><i>Openness and clarity pull apart.</i> Every open choice admits noise; clarity is managed, not given.</p>
+
+  <p><i>The 101 lives partly outside the circuit.</i> 808 State’s <a href="https://www.soundonsound.com/techniques/classic-tracks-808-state-pacific-state">‘Pacific State’</a> shows its lines live in players’ hands, so players, not parts lists, will decide whether 1oh1 sounds like a 101.</p>
+
+
+  <h2>What I learned</h2>
+
+  <p>Building 1oh1 moved me from following schematics to understanding them: bringing a voice up block by block, checking rails before chips go in, and trimming an oscillator to 1 V per octave. I learnt how a timer can stand in for a DAC, how to grow a large Max patch around plain MIDI, and how one pinout error can undo a clean PCB.</p>
+
+
+  <h2>Future developments</h2>
+
+  <p>A technical issue while mounting the boards into their Perspex casing meant I couldn’t attend the IDMT performance. The photo below shows 1oh1 in its last working form, just before.</p>
+
+  <figure>
+    <img src="images/last-working.jpg" alt="1oh1 laid out on Perspex: Arduino Mega, sliders and hand-wired boards" loading="lazy">
+    <figcaption>1oh1 in its last working form, before the casing issue.</figcaption>
+  </figure>
+
+  <p>The setback showed the limits of stripboard. Hand-wired pots and sliders made final construction hard and, ultimately, hurt the sound, as loose wires pressed on the circuit. Next, I’ll build a custom PCB with the pots, sliders and jacks soldered straight to the board.</p>
+
+  <figure>
+    <img src="images/pcb-build.jpg" alt="The blue all-in-one PCB, rev A, part-assembled" loading="lazy">
+    <figcaption>The all-in-one PCB, rev A, part-assembled.</figcaption>
+  </figure>
+
+  <p>Rev A’s power header is miswired, so its power cable is soldered straight in; rev B fixes this. Also planned:</p>
+
+  <ul>
+    <li>A CNC aluminium panel and 3D-printed tray.</li>
+    <li>Measure pitch tracking, filter range and noise.</li>
+    <li>Add the sub-oscillator and noise.</li>
+    <li>Velocity to the VCA, so echoes fade.</li>
+    <li>Player sessions with SH-101 owners and newcomers.</li>
+    <li>Open-source schematics, firmware and patches.</li>
+  </ul>
+
+
+  <footer>
+    Julian Fitton-Swan &middot; Queen Mary University of London &middot; IDMT module, 2026<br>
+    <a href="technical-report.pdf">Technical report</a> &middot; <a href="essay.pdf">Essay</a>
+  </footer>
+
+</body>
+</html>
